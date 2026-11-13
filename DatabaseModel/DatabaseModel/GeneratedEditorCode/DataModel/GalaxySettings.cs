@@ -41,6 +41,7 @@ namespace EditorDatabase.DataModel
 			ArenaCombatRules = database.GetCombatRulesId(serializable.ArenaCombatRules);
 			ChallengeCombatRules = database.GetCombatRulesId(serializable.ChallengeCombatRules);
 			QuickCombatRules = database.GetCombatRulesId(serializable.QuickCombatRules);
+			OnlineDuelRules = database.GetCombatRulesId(serializable.OnlineDuelRules);
 			OnDataDeserialized(serializable, database);
 		}
 
@@ -64,6 +65,7 @@ namespace EditorDatabase.DataModel
 			serializable.ArenaCombatRules = ArenaCombatRules.Value;
 			serializable.ChallengeCombatRules = ChallengeCombatRules.Value;
 			serializable.QuickCombatRules = QuickCombatRules.Value;
+			serializable.OnlineDuelRules = OnlineDuelRules.Value;
 			OnDataSerialized(ref serializable);
 		}
 
@@ -82,6 +84,7 @@ namespace EditorDatabase.DataModel
 		public ItemId<CombatRules> ArenaCombatRules = ItemId<CombatRules>.Empty;
 		public ItemId<CombatRules> ChallengeCombatRules = ItemId<CombatRules>.Empty;
 		public ItemId<CombatRules> QuickCombatRules = ItemId<CombatRules>.Empty;
+		public ItemId<CombatRules> OnlineDuelRules = ItemId<CombatRules>.Empty;
 
 		public static GalaxySettings DefaultValue { get; private set; }
 	}
