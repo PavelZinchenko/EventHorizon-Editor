@@ -32,5 +32,10 @@ namespace DatabaseMigration.v1.Serializable
 		[DefaultValue("")]
 		public string Layout;
 		public BarrelSerializable[] Barrels;
+		[DefaultValue(0.75f)]
+		public float Steadiness = 0.75f;
+		[DefaultValue("")]
+		public string HitPoints;
+		public int RespawnTime;
 	}
 }

@@ -45,6 +45,7 @@ namespace EditorDatabase.DataModel
 				Barrels = serializable.Barrels?.Select(item => Barrel.Create(item, database)).ToArray();
 				Features.Value = DataModel.ShipFeatures.Create(serializable.Features, database);
 				VisualEffects.Value = DataModel.ShipVisualEffects.Create(serializable.VisualEffects, database);
+				Satellites = serializable.Satellites?.Select(item => SatelliteMountPoint.Create(item, database)).ToArray();
 				CellsExpansions = serializable.CellsExpansions;
 				ColliderTolerance = new NumericValue<float>(serializable.ColliderTolerance, 0f, 1f);
 				Collider = serializable.Collider?.Select(item => ColliderShape.Create(item, database)).ToArray();
@@ -80,6 +81,10 @@ namespace EditorDatabase.DataModel
 			    serializable.Barrels = Barrels.Select(item => item.Serialize()).ToArray();
 			serializable.Features = Features.Value?.Serialize();
 			serializable.VisualEffects = VisualEffects.Value?.Serialize();
+			if (Satellites == null || Satellites.Length == 0)
+			    serializable.Satellites = null;
+			else
+			    serializable.Satellites = Satellites.Select(item => item.Serialize()).ToArray();
 			serializable.CellsExpansions = CellsExpansions;
 			serializable.ColliderTolerance = ColliderTolerance.Value;
 			if (Collider == null || Collider.Length == 0)
@@ -107,6 +112,7 @@ namespace EditorDatabase.DataModel
 		public Barrel[] Barrels;
 		public ObjectWrapper<ShipFeatures> Features = new(DataModel.ShipFeatures.DefaultValue);
 		public ObjectWrapper<ShipVisualEffects> VisualEffects = new(DataModel.ShipVisualEffects.DefaultValue);
+		public SatelliteMountPoint[] Satellites;
 		public ToggleState CellsExpansions;
 		public NumericValue<float> ColliderTolerance = new NumericValue<float>(0, 0f, 1f);
 		public ColliderShape[] Collider;

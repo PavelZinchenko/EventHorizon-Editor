@@ -44,6 +44,7 @@ namespace DatabaseMigration.v1.Serializable
 		public BarrelSerializable[] Barrels;
 		public ShipFeaturesSerializable Features;
 		public ShipVisualEffectsSerializable VisualEffects;
+		public SatelliteMountPointSerializable[] Satellites;
 		public ToggleState CellsExpansions;
 		[DefaultValue(0.02f)]
 		public float ColliderTolerance = 0.02f;
