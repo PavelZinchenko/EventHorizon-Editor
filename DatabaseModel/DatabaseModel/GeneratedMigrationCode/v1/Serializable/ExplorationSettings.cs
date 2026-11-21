@@ -28,5 +28,7 @@ namespace DatabaseMigration.v1.Serializable
 		public int HiveShipBuild;
 		[DefaultValue("MIN(level*2,500)")]
 		public string GasCloudDPS = "MIN(level*2,500)";
+		[DefaultValue(1000)]
+		public int WorldSize = 1000;
 	}
 }

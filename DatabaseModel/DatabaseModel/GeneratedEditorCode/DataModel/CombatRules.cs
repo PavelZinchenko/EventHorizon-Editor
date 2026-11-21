@@ -31,7 +31,7 @@ namespace EditorDatabase.DataModel
 				Id = new ItemId<CombatRules>(serializable.Id, serializable.FileName);
 				InitialEnemyShips = serializable.InitialEnemyShips;
 				MaxEnemyShips = serializable.MaxEnemyShips;
-				BattleMapSize = new NumericValue<int>(serializable.BattleMapSize, 50, 2147483647);
+				BattleMapSize = new NumericValue<int>(serializable.BattleMapSize, 50, 2048);
 				TimeLimit = serializable.TimeLimit;
 				TimeOutMode = serializable.TimeOutMode;
 				LootCondition = serializable.LootCondition;
@@ -39,7 +39,7 @@ namespace EditorDatabase.DataModel
 				ShipSelection = serializable.ShipSelection;
 				DisableSkillBonuses = serializable.DisableSkillBonuses;
 				DisableRandomLoot = serializable.DisableRandomLoot;
-				DisableAsteroids = serializable.DisableAsteroids;
+				NumberOfAsteroids = new NumericValue<int>(serializable.NumberOfAsteroids, 0, 100);
 				DisablePlanet = serializable.DisablePlanet;
 				NextEnemyButton = serializable.NextEnemyButton;
 				KillThemAllButton = serializable.KillThemAllButton;
@@ -63,7 +63,7 @@ namespace EditorDatabase.DataModel
 			serializable.ShipSelection = ShipSelection;
 			serializable.DisableSkillBonuses = DisableSkillBonuses;
 			serializable.DisableRandomLoot = DisableRandomLoot;
-			serializable.DisableAsteroids = DisableAsteroids;
+			serializable.NumberOfAsteroids = NumberOfAsteroids.Value;
 			serializable.DisablePlanet = DisablePlanet;
 			serializable.NextEnemyButton = NextEnemyButton;
 			serializable.KillThemAllButton = KillThemAllButton;
@@ -74,7 +74,7 @@ namespace EditorDatabase.DataModel
 
 		public string InitialEnemyShips;
 		public string MaxEnemyShips;
-		public NumericValue<int> BattleMapSize = new NumericValue<int>(0, 50, 2147483647);
+		public NumericValue<int> BattleMapSize = new NumericValue<int>(0, 50, 2048);
 		public string TimeLimit;
 		public TimeOutMode TimeOutMode;
 		public RewardCondition LootCondition;
@@ -82,7 +82,7 @@ namespace EditorDatabase.DataModel
 		public PlayerShipSelectionMode ShipSelection;
 		public bool DisableSkillBonuses;
 		public bool DisableRandomLoot;
-		public bool DisableAsteroids;
+		public NumericValue<int> NumberOfAsteroids = new NumericValue<int>(0, 0, 100);
 		public bool DisablePlanet;
 		public bool NextEnemyButton;
 		[TooltipText("For debug purposes")]

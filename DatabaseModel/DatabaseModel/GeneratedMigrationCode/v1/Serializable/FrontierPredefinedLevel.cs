@@ -24,5 +24,6 @@ namespace DatabaseMigration.v1.Serializable
 
 		public int LeveSettings;
 		public int[] Factions;
+		public int CombatRules;
 	}
 }

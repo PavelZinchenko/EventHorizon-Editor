@@ -43,5 +43,6 @@ namespace EditorDatabase.Serializable
 		public DifficultyClass MaxEnemyDifficultyClass;
 		[DefaultValue("")]
 		public string MaxEnemySizeClass;
+		public int CombatRules;
 	}
 }

@@ -31,6 +31,7 @@ namespace EditorDatabase.DataModel
 			InfectedPlanetFaction = database.GetFactionId(serializable.InfectedPlanetFaction);
 			HiveShipBuild = database.GetShipBuildId(serializable.HiveShipBuild);
 			GasCloudDPS = serializable.GasCloudDPS;
+			WorldSize = new NumericValue<int>(serializable.WorldSize, 50, 2048);
 			OnDataDeserialized(serializable, database);
 		}
 
@@ -41,6 +42,7 @@ namespace EditorDatabase.DataModel
 			serializable.InfectedPlanetFaction = InfectedPlanetFaction.Value;
 			serializable.HiveShipBuild = HiveShipBuild.Value;
 			serializable.GasCloudDPS = GasCloudDPS;
+			serializable.WorldSize = WorldSize.Value;
 			OnDataSerialized(ref serializable);
 		}
 
@@ -49,6 +51,7 @@ namespace EditorDatabase.DataModel
 		public ItemId<Faction> InfectedPlanetFaction = ItemId<Faction>.Empty;
 		public ItemId<ShipBuild> HiveShipBuild = ItemId<ShipBuild>.Empty;
 		public string GasCloudDPS;
+		public NumericValue<int> WorldSize = new NumericValue<int>(0, 50, 2048);
 
 		public static ExplorationSettings DefaultValue { get; private set; }
 	}

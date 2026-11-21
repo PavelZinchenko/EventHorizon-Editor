@@ -34,6 +34,7 @@ namespace EditorDatabase.DataModel
 				Difficulty = new NumericValue<int>(serializable.Difficulty, 0, 2147483647);
 				MinimumMapLevel = new NumericValue<int>(serializable.MinimumMapLevel, 0, 2147483647);
 				Reward = database.GetLootId(serializable.Reward);
+				CombatRules = database.GetCombatRulesId(serializable.CombatRules);
 			}
 			catch (DatabaseException e)
 			{
@@ -49,6 +50,7 @@ namespace EditorDatabase.DataModel
 			serializable.Difficulty = Difficulty.Value;
 			serializable.MinimumMapLevel = MinimumMapLevel.Value;
 			serializable.Reward = Reward.Value;
+			serializable.CombatRules = CombatRules.Value;
 			OnDataSerialized(ref serializable);
 		}
 
@@ -59,6 +61,7 @@ namespace EditorDatabase.DataModel
 		public NumericValue<int> Difficulty = new NumericValue<int>(0, 0, 2147483647);
 		public NumericValue<int> MinimumMapLevel = new NumericValue<int>(0, 0, 2147483647);
 		public ItemId<LootModel> Reward = ItemId<LootModel>.Empty;
+		public ItemId<CombatRules> CombatRules = ItemId<CombatRules>.Empty;
 
 		public static FrontierLevel DefaultValue { get; private set; }
 	}

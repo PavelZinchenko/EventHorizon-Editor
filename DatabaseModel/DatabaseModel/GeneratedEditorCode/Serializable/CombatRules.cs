@@ -30,7 +30,8 @@ namespace EditorDatabase.Serializable
 		public PlayerShipSelectionMode ShipSelection;
 		public bool DisableSkillBonuses;
 		public bool DisableRandomLoot;
-		public bool DisableAsteroids;
+		[DefaultValue(10)]
+		public int NumberOfAsteroids = 10;
 		public bool DisablePlanet;
 		[DefaultValue(true)]
 		public bool NextEnemyButton = true;

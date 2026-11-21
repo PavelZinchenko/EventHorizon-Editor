@@ -49,5 +49,6 @@ namespace DatabaseMigration.v1.Serializable
 		public DifficultyClass MaxEnemyDifficultyClass;
 		[DefaultValue("")]
 		public string MaxEnemySizeClass;
+		public int CombatRules;
 	}
 }

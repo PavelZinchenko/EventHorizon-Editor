@@ -18,5 +18,6 @@ namespace EditorDatabase.Serializable
 	{
 		public int LeveSettings;
 		public int[] Factions;
+		public int CombatRules;
 	}
 }

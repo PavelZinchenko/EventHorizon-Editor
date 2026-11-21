@@ -21,5 +21,6 @@ namespace EditorDatabase.Serializable
 		public int Difficulty;
 		public int MinimumMapLevel;
 		public int Reward;
+		public int CombatRules;
 	}
 }

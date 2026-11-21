@@ -27,5 +27,6 @@ namespace DatabaseMigration.v1.Serializable
 		public int Difficulty;
 		public int MinimumMapLevel;
 		public int Reward;
+		public int CombatRules;
 	}
 }

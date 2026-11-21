@@ -44,6 +44,7 @@ namespace EditorDatabase.DataModel
 				MinEnemyDifficultyClass = serializable.MinEnemyDifficultyClass;
 				MaxEnemyDifficultyClass = serializable.MaxEnemyDifficultyClass;
 				MaxEnemySizeClass = serializable.MaxEnemySizeClass;
+				CombatRules = database.GetCombatRulesId(serializable.CombatRules);
 			}
 			catch (DatabaseException e)
 			{
@@ -69,6 +70,7 @@ namespace EditorDatabase.DataModel
 			serializable.MinEnemyDifficultyClass = MinEnemyDifficultyClass;
 			serializable.MaxEnemyDifficultyClass = MaxEnemyDifficultyClass;
 			serializable.MaxEnemySizeClass = MaxEnemySizeClass;
+			serializable.CombatRules = CombatRules.Value;
 			OnDataSerialized(ref serializable);
 		}
 
@@ -89,6 +91,7 @@ namespace EditorDatabase.DataModel
 		public DifficultyClass MinEnemyDifficultyClass;
 		public DifficultyClass MaxEnemyDifficultyClass;
 		public string MaxEnemySizeClass;
+		public ItemId<CombatRules> CombatRules = ItemId<CombatRules>.Empty;
 
 		public static FrontierCommonLevel DefaultValue { get; private set; }
 	}
