@@ -31,7 +31,6 @@ namespace EditorDatabase.DataModel
 				Id = new ItemId<FrontierPredefinedLevel>(serializable.Id, serializable.FileName);
 				LeveSettings = database.GetFrontierCommonLevelId(serializable.LeveSettings);
 				Factions = serializable.Factions?.Select(id => new Wrapper<Faction> { Item = database.GetFactionId(id) }).ToArray();
-				CombatRules = database.GetCombatRulesId(serializable.CombatRules);
 			}
 			catch (DatabaseException e)
 			{
@@ -47,7 +46,6 @@ namespace EditorDatabase.DataModel
 			    serializable.Factions = null;
 			else
 			    serializable.Factions = Factions.Select(wrapper => wrapper.Item.Value).ToArray();
-			serializable.CombatRules = CombatRules.Value;
 			OnDataSerialized(ref serializable);
 		}
 
@@ -55,7 +53,6 @@ namespace EditorDatabase.DataModel
 
 		public ItemId<FrontierCommonLevel> LeveSettings = ItemId<FrontierCommonLevel>.Empty;
 		public Wrapper<Faction>[] Factions;
-		public ItemId<CombatRules> CombatRules = ItemId<CombatRules>.Empty;
 
 		public static FrontierPredefinedLevel DefaultValue { get; private set; }
 	}

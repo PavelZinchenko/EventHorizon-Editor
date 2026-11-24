@@ -36,6 +36,10 @@ namespace DatabaseMigration.v1.Serializable
 		public int OffensiveMercenaryAI;
 		public int ProvocatorAssistantAI;
 		public int DefaultCombatRules;
+		public int DuelCombatRules;
+		public int PvpCombatRules;
+		public int InfectedColonyCombatRules;
+		public int PvpDuelCombatRules;
 		public bool UseNewCombatSimulator;
 	}
 }

@@ -40,6 +40,10 @@ namespace EditorDatabase.DataModel
 			OffensiveMercenaryAI = database.GetBehaviorTreeId(serializable.OffensiveMercenaryAI);
 			ProvocatorAssistantAI = database.GetBehaviorTreeId(serializable.ProvocatorAssistantAI);
 			DefaultCombatRules = database.GetCombatRulesId(serializable.DefaultCombatRules);
+			DuelCombatRules = database.GetCombatRulesId(serializable.DuelCombatRules);
+			PvpCombatRules = database.GetCombatRulesId(serializable.PvpCombatRules);
+			InfectedColonyCombatRules = database.GetCombatRulesId(serializable.InfectedColonyCombatRules);
+			PvpDuelCombatRules = database.GetCombatRulesId(serializable.PvpDuelCombatRules);
 			UseNewCombatSimulator = serializable.UseNewCombatSimulator;
 			OnDataDeserialized(serializable, database);
 		}
@@ -60,6 +64,10 @@ namespace EditorDatabase.DataModel
 			serializable.OffensiveMercenaryAI = OffensiveMercenaryAI.Value;
 			serializable.ProvocatorAssistantAI = ProvocatorAssistantAI.Value;
 			serializable.DefaultCombatRules = DefaultCombatRules.Value;
+			serializable.DuelCombatRules = DuelCombatRules.Value;
+			serializable.PvpCombatRules = PvpCombatRules.Value;
+			serializable.InfectedColonyCombatRules = InfectedColonyCombatRules.Value;
+			serializable.PvpDuelCombatRules = PvpDuelCombatRules.Value;
 			serializable.UseNewCombatSimulator = UseNewCombatSimulator;
 			OnDataSerialized(ref serializable);
 		}
@@ -78,6 +86,10 @@ namespace EditorDatabase.DataModel
 		public ItemId<BehaviorTreeModel> OffensiveMercenaryAI = ItemId<BehaviorTreeModel>.Empty;
 		public ItemId<BehaviorTreeModel> ProvocatorAssistantAI = ItemId<BehaviorTreeModel>.Empty;
 		public ItemId<CombatRules> DefaultCombatRules = ItemId<CombatRules>.Empty;
+		public ItemId<CombatRules> DuelCombatRules = ItemId<CombatRules>.Empty;
+		public ItemId<CombatRules> PvpCombatRules = ItemId<CombatRules>.Empty;
+		public ItemId<CombatRules> InfectedColonyCombatRules = ItemId<CombatRules>.Empty;
+		public ItemId<CombatRules> PvpDuelCombatRules = ItemId<CombatRules>.Empty;
 		public bool UseNewCombatSimulator;
 
 		public static CombatSettings DefaultValue { get; private set; }

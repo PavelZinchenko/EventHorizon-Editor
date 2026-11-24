@@ -32,6 +32,7 @@ namespace EditorDatabase.DataModel
 			HiveShipBuild = database.GetShipBuildId(serializable.HiveShipBuild);
 			GasCloudDPS = serializable.GasCloudDPS;
 			WorldSize = new NumericValue<int>(serializable.WorldSize, 50, 2048);
+			NumberOfAsteroids = new NumericValue<int>(serializable.NumberOfAsteroids, 0, 100);
 			OnDataDeserialized(serializable, database);
 		}
 
@@ -43,6 +44,7 @@ namespace EditorDatabase.DataModel
 			serializable.HiveShipBuild = HiveShipBuild.Value;
 			serializable.GasCloudDPS = GasCloudDPS;
 			serializable.WorldSize = WorldSize.Value;
+			serializable.NumberOfAsteroids = NumberOfAsteroids.Value;
 			OnDataSerialized(ref serializable);
 		}
 
@@ -52,6 +54,7 @@ namespace EditorDatabase.DataModel
 		public ItemId<ShipBuild> HiveShipBuild = ItemId<ShipBuild>.Empty;
 		public string GasCloudDPS;
 		public NumericValue<int> WorldSize = new NumericValue<int>(0, 50, 2048);
+		public NumericValue<int> NumberOfAsteroids = new NumericValue<int>(0, 0, 100);
 
 		public static ExplorationSettings DefaultValue { get; private set; }
 	}

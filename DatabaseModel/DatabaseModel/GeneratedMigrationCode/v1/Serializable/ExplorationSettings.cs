@@ -30,5 +30,7 @@ namespace DatabaseMigration.v1.Serializable
 		public string GasCloudDPS = "MIN(level*2,500)";
 		[DefaultValue(1000)]
 		public int WorldSize = 1000;
+		[DefaultValue(20)]
+		public int NumberOfAsteroids = 20;
 	}
 }
