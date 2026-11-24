@@ -40,6 +40,7 @@ namespace DatabaseMigration.v1.Serializable
 		public int PvpCombatRules;
 		public int InfectedColonyCombatRules;
 		public int PvpDuelCombatRules;
+		public int DemoCombatRules;
 		public bool UseNewCombatSimulator;
 	}
 }
