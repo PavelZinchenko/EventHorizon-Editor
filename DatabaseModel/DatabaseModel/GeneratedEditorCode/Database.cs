@@ -70,6 +70,7 @@ namespace EditorDatabase
 			_frontierSettings?.Save(_content.FrontierSettings);
 			_galaxySettings?.Save(_content.GalaxySettings);
 			_localizationSettings?.Save(_content.LocalizationSettings);
+			_mercenarySettings?.Save(_content.MercenarySettings);
 			_pvpSettings?.Save(_content.PvpSettings);
 			_researchSetting?.Save(_content.ResearchSetting);
 			_shipModSettings?.Save(_content.ShipModSettings);
@@ -202,6 +203,8 @@ namespace EditorDatabase
 				yield return GalaxySettings;
             if (_content.LocalizationSettings != null)
 				yield return LocalizationSettings;
+            if (_content.MercenarySettings != null)
+				yield return MercenarySettings;
             if (_content.PvpSettings != null)
 				yield return PvpSettings;
             if (_content.ResearchSetting != null)
@@ -301,6 +304,7 @@ namespace EditorDatabase
 				case ItemType.FrontierSettings: return FrontierSettings;
 				case ItemType.GalaxySettings: return GalaxySettings;
 				case ItemType.LocalizationSettings: return LocalizationSettings;
+				case ItemType.MercenarySettings: return MercenarySettings;
 				case ItemType.PvpSettings: return PvpSettings;
 				case ItemType.ResearchSetting: return ResearchSetting;
 				case ItemType.ShipModSettings: return ShipModSettings;
@@ -324,6 +328,7 @@ namespace EditorDatabase
 		public FrontierSettings FrontierSettings => _frontierSettings ?? (_frontierSettings = FrontierSettings.Create(_content.FrontierSettings, this));
 		public GalaxySettings GalaxySettings => _galaxySettings ?? (_galaxySettings = GalaxySettings.Create(_content.GalaxySettings, this));
 		public LocalizationSettings LocalizationSettings => _localizationSettings ?? (_localizationSettings = LocalizationSettings.Create(_content.LocalizationSettings, this));
+		public MercenarySettings MercenarySettings => _mercenarySettings ?? (_mercenarySettings = MercenarySettings.Create(_content.MercenarySettings, this));
 		public PvpSettings PvpSettings => _pvpSettings ?? (_pvpSettings = PvpSettings.Create(_content.PvpSettings, this));
 		public ResearchSetting ResearchSetting => _researchSetting ?? (_researchSetting = ResearchSetting.Create(_content.ResearchSetting, this));
 		public ShipModSettings ShipModSettings => _shipModSettings ?? (_shipModSettings = ShipModSettings.Create(_content.ShipModSettings, this));
@@ -752,6 +757,7 @@ namespace EditorDatabase
 			_frontierSettings = null;
 			_galaxySettings = null;
 			_localizationSettings = null;
+			_mercenarySettings = null;
 			_pvpSettings = null;
 			_researchSetting = null;
 			_shipModSettings = null;
@@ -804,6 +810,7 @@ namespace EditorDatabase
 		private FrontierSettings _frontierSettings;
 		private GalaxySettings _galaxySettings;
 		private LocalizationSettings _localizationSettings;
+		private MercenarySettings _mercenarySettings;
 		private PvpSettings _pvpSettings;
 		private ResearchSetting _researchSetting;
 		private ShipModSettings _shipModSettings;

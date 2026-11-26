@@ -61,5 +61,6 @@ namespace EditorDatabase.Enums
 		FrontierLevelSettings = 116,
 		LocalizationSettings = 117,
 		WeaponSlots = 118,
+		MercenarySettings = 121,
 	}
 }

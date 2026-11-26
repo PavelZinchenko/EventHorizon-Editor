@@ -286,6 +286,12 @@ namespace DatabaseMigration.v1.Storage
                 data.FileName = name;
                 LocalizationSettings = data;
             }
+            else if (type == ItemType.MercenarySettings)
+            {
+                var data = _serializer.FromJson<MercenarySettingsSerializable>(content);
+                data.FileName = name;
+                MercenarySettings = data;
+            }
             else if (type == ItemType.PvpSettings)
             {
                 var data = _serializer.FromJson<PvpSettingsSerializable>(content);
@@ -424,6 +430,8 @@ namespace DatabaseMigration.v1.Storage
                 contentLoader.LoadJson(GalaxySettings.FileName, _serializer.ToJson(GalaxySettings));
             if (LocalizationSettings != null)
                 contentLoader.LoadJson(LocalizationSettings.FileName, _serializer.ToJson(LocalizationSettings));
+            if (MercenarySettings != null)
+                contentLoader.LoadJson(MercenarySettings.FileName, _serializer.ToJson(MercenarySettings));
             if (PvpSettings != null)
                 contentLoader.LoadJson(PvpSettings.FileName, _serializer.ToJson(PvpSettings));
             if (ResearchSetting != null)
@@ -473,6 +481,7 @@ namespace DatabaseMigration.v1.Storage
 		public FrontierSettingsSerializable FrontierSettings { get; private set; }
 		public GalaxySettingsSerializable GalaxySettings { get; private set; }
 		public LocalizationSettingsSerializable LocalizationSettings { get; private set; }
+		public MercenarySettingsSerializable MercenarySettings { get; private set; }
 		public PvpSettingsSerializable PvpSettings { get; private set; }
 		public ResearchSettingSerializable ResearchSetting { get; private set; }
 		public ShipModSettingsSerializable ShipModSettings { get; private set; }
@@ -492,6 +501,7 @@ namespace DatabaseMigration.v1.Storage
 		public FrontierSettingsSerializable CreateFrontierSettings() => FrontierSettings ?? (FrontierSettings = new FrontierSettingsSerializable());
 		public GalaxySettingsSerializable CreateGalaxySettings() => GalaxySettings ?? (GalaxySettings = new GalaxySettingsSerializable());
 		public LocalizationSettingsSerializable CreateLocalizationSettings() => LocalizationSettings ?? (LocalizationSettings = new LocalizationSettingsSerializable());
+		public MercenarySettingsSerializable CreateMercenarySettings() => MercenarySettings ?? (MercenarySettings = new MercenarySettingsSerializable());
 		public PvpSettingsSerializable CreatePvpSettings() => PvpSettings ?? (PvpSettings = new PvpSettingsSerializable());
 		public ResearchSettingSerializable CreateResearchSetting() => ResearchSetting ?? (ResearchSetting = new ResearchSettingSerializable());
 		public ShipModSettingsSerializable CreateShipModSettings() => ShipModSettings ?? (ShipModSettings = new ShipModSettingsSerializable());

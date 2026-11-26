@@ -106,6 +106,8 @@ namespace EditorDatabase.Storage
                 storage.SaveJson(GalaxySettings.FileName, jsonSerializer.ToJson(GalaxySettings));            
             if (LocalizationSettings != null)
                 storage.SaveJson(LocalizationSettings.FileName, jsonSerializer.ToJson(LocalizationSettings));            
+            if (MercenarySettings != null)
+                storage.SaveJson(MercenarySettings.FileName, jsonSerializer.ToJson(MercenarySettings));            
             if (PvpSettings != null)
                 storage.SaveJson(PvpSettings.FileName, jsonSerializer.ToJson(PvpSettings));            
             if (ResearchSetting != null)
@@ -436,6 +438,15 @@ namespace EditorDatabase.Storage
                     throw new DatabaseException("Duplicate LocalizationSettings file found - " + name);
                 LocalizationSettings = data;
             }
+            else if (type == ItemType.MercenarySettings)
+            {
+                var data = _serializer.FromJson<MercenarySettingsSerializable>(content);
+                data.FileName = name;
+
+				if (MercenarySettings != null)
+                    throw new DatabaseException("Duplicate MercenarySettings file found - " + name);
+                MercenarySettings = data;
+            }
             else if (type == ItemType.PvpSettings)
             {
                 var data = _serializer.FromJson<PvpSettingsSerializable>(content);
@@ -538,6 +549,7 @@ namespace EditorDatabase.Storage
 		public FrontierSettingsSerializable FrontierSettings { get; private set; }
 		public GalaxySettingsSerializable GalaxySettings { get; private set; }
 		public LocalizationSettingsSerializable LocalizationSettings { get; private set; }
+		public MercenarySettingsSerializable MercenarySettings { get; private set; }
 		public PvpSettingsSerializable PvpSettings { get; private set; }
 		public ResearchSettingSerializable ResearchSetting { get; private set; }
 		public ShipModSettingsSerializable ShipModSettings { get; private set; }
