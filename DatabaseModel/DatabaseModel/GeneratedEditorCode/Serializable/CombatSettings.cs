@@ -35,6 +35,7 @@ namespace EditorDatabase.Serializable
 		public int InfectedColonyCombatRules;
 		public int PvpDuelCombatRules;
 		public int DemoCombatRules;
+		public int OnlineDuelCombatRules;
 		public bool UseNewCombatSimulator;
 	}
 }

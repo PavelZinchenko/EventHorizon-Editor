@@ -45,6 +45,7 @@ namespace EditorDatabase.DataModel
 			InfectedColonyCombatRules = database.GetCombatRulesId(serializable.InfectedColonyCombatRules);
 			PvpDuelCombatRules = database.GetCombatRulesId(serializable.PvpDuelCombatRules);
 			DemoCombatRules = database.GetCombatRulesId(serializable.DemoCombatRules);
+			OnlineDuelCombatRules = database.GetCombatRulesId(serializable.OnlineDuelCombatRules);
 			UseNewCombatSimulator = serializable.UseNewCombatSimulator;
 			OnDataDeserialized(serializable, database);
 		}
@@ -70,6 +71,7 @@ namespace EditorDatabase.DataModel
 			serializable.InfectedColonyCombatRules = InfectedColonyCombatRules.Value;
 			serializable.PvpDuelCombatRules = PvpDuelCombatRules.Value;
 			serializable.DemoCombatRules = DemoCombatRules.Value;
+			serializable.OnlineDuelCombatRules = OnlineDuelCombatRules.Value;
 			serializable.UseNewCombatSimulator = UseNewCombatSimulator;
 			OnDataSerialized(ref serializable);
 		}
@@ -93,6 +95,8 @@ namespace EditorDatabase.DataModel
 		public ItemId<CombatRules> InfectedColonyCombatRules = ItemId<CombatRules>.Empty;
 		public ItemId<CombatRules> PvpDuelCombatRules = ItemId<CombatRules>.Empty;
 		public ItemId<CombatRules> DemoCombatRules = ItemId<CombatRules>.Empty;
+		[TooltipText("Rules of the online duel. Empty: DefaultCombatRules")]
+		public ItemId<CombatRules> OnlineDuelCombatRules = ItemId<CombatRules>.Empty;
 		public bool UseNewCombatSimulator;
 
 		public static CombatSettings DefaultValue { get; private set; }
