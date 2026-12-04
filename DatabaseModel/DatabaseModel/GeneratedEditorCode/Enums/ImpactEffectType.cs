@@ -32,5 +32,7 @@ namespace EditorDatabase.Enums
 		Roll,
 		DamageWithFalloff,
 		PushFromCenterWithFalloff,
+		[TooltipText("Momentum hit: momentum = bullet velocity * Power, scaled by charge and the bullet mass modification.\nPushes the target with the momentum at the contact point and deals |momentum| * Factor damage of DamageType. Factor 0: push only")]
+		Impulse,
 	}
 }

@@ -39,7 +39,7 @@ namespace EditorDatabase.DataModel
 				case BulletControllerType.Parametric:
 					return new BulletController_Parametric();
 				case BulletControllerType.Harpoon:
-					return new BulletControllerEmptyContent();
+					return new BulletController_Harpoon();
 				case BulletControllerType.AuraEmitter:
 					return new BulletControllerEmptyContent();
 				case BulletControllerType.StickyMine:
@@ -75,6 +75,7 @@ namespace EditorDatabase.DataModel
 		{
 			var serializable = new BulletControllerSerializable();
 			serializable.StartingVelocityModifier = 1f;
+			serializable.Inertia = 0f;
 			serializable.IgnoreRotation = false;
 			serializable.SmartAim = false;
 			serializable.Lifetime = 0f;
@@ -133,6 +134,7 @@ namespace EditorDatabase.DataModel
 		public void Load(BulletControllerSerializable serializable, Database database)
 		{
 			StartingVelocityModifier = new NumericValue<float>(serializable.StartingVelocityModifier, 0f, 1000f);
+			Inertia = new NumericValue<float>(serializable.Inertia, 0f, 1E+09f);
 			IgnoreRotation = serializable.IgnoreRotation;
 			SmartAim = serializable.SmartAim;
 
@@ -142,12 +144,15 @@ namespace EditorDatabase.DataModel
 		public void Save(ref BulletControllerSerializable serializable)
 		{
 			serializable.StartingVelocityModifier = StartingVelocityModifier.Value;
+			serializable.Inertia = Inertia.Value;
 			serializable.IgnoreRotation = IgnoreRotation;
 			serializable.SmartAim = SmartAim;
 			OnDataSerialized(ref serializable);
 		}
 
 		public NumericValue<float> StartingVelocityModifier = new NumericValue<float>(0, 0f, 1000f);
+		[TooltipText("Homing and rocket: higher inertia turns and accelerates slower. Harpoon: mass of the hook")]
+		public NumericValue<float> Inertia = new NumericValue<float>(0, 0f, 1E+09f);
 		public bool IgnoreRotation;
 		public bool SmartAim;
 	}
@@ -207,6 +212,28 @@ namespace EditorDatabase.DataModel
 		public string Length;
 	}
 
+	public partial class BulletController_Harpoon : IBulletControllerContent
+	{
+		partial void OnDataDeserialized(BulletControllerSerializable serializable, Database database);
+		partial void OnDataSerialized(ref BulletControllerSerializable serializable);
+
+		public void Load(BulletControllerSerializable serializable, Database database)
+		{
+			Inertia = new NumericValue<float>(serializable.Inertia, 0f, 1E+09f);
+
+			OnDataDeserialized(serializable, database);
+		}
+
+		public void Save(ref BulletControllerSerializable serializable)
+		{
+			serializable.Inertia = Inertia.Value;
+			OnDataSerialized(ref serializable);
+		}
+
+		[TooltipText("Homing and rocket: higher inertia turns and accelerates slower. Harpoon: mass of the hook")]
+		public NumericValue<float> Inertia = new NumericValue<float>(0, 0f, 1E+09f);
+	}
+
 	public partial class BulletController_StickyMine : IBulletControllerContent
 	{
 		partial void OnDataDeserialized(BulletControllerSerializable serializable, Database database);
@@ -236,6 +263,7 @@ namespace EditorDatabase.DataModel
 		public void Load(BulletControllerSerializable serializable, Database database)
 		{
 			StartingVelocityModifier = new NumericValue<float>(serializable.StartingVelocityModifier, 0f, 1000f);
+			Inertia = new NumericValue<float>(serializable.Inertia, 0f, 1E+09f);
 
 			OnDataDeserialized(serializable, database);
 		}
@@ -243,10 +271,13 @@ namespace EditorDatabase.DataModel
 		public void Save(ref BulletControllerSerializable serializable)
 		{
 			serializable.StartingVelocityModifier = StartingVelocityModifier.Value;
+			serializable.Inertia = Inertia.Value;
 			OnDataSerialized(ref serializable);
 		}
 
 		public NumericValue<float> StartingVelocityModifier = new NumericValue<float>(0, 0f, 1000f);
+		[TooltipText("Homing and rocket: higher inertia turns and accelerates slower. Harpoon: mass of the hook")]
+		public NumericValue<float> Inertia = new NumericValue<float>(0, 0f, 1E+09f);
 	}
 
 }

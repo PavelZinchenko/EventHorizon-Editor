@@ -24,7 +24,6 @@ namespace EditorDatabase.Serializable
 		public bool AttachedToParent;
 		public float Range;
 		public float Lifetime;
-		public float Weight;
 		public float Recoil;
 		public int HitPoints;
 		[DefaultValue("")]
@@ -37,5 +36,6 @@ namespace EditorDatabase.Serializable
 		public bool DetonateWhenDestroyed = true;
 		public AiBulletBehavior AiBulletBehavior;
 		public BulletTypeObsolete Type;
+		public float Weight;
 	}
 }

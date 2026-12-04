@@ -19,6 +19,7 @@ namespace EditorDatabase.Serializable
 		public BulletControllerType Type;
 		[DefaultValue(1f)]
 		public float StartingVelocityModifier = 1f;
+		public float Inertia;
 		public bool IgnoreRotation;
 		public bool SmartAim;
 		public float Lifetime;
