@@ -8,7 +8,9 @@ using System.Security.Cryptography;
 using System.Windows.Forms;
 using Cyotek.Windows.Forms;
 using EditorDatabase;
+using EditorDatabase.DataModel;
 using EditorDatabase.Model;
+using GameDatabase.ColliderEditor;
 using GameDatabase.Controls;
 using Newtonsoft.Json.Linq;
 
@@ -170,6 +172,9 @@ namespace GameDatabase
 
             if (type == typeof(Layout))
                 return CreateLayout((Layout)value ?? new Layout(null), 1, rowId);
+
+            if (type == typeof(ColliderShape[]))
+                return CreateColliderButton((ColliderShape[])value, 1, rowId);
 
             if (type.IsArray)
                 return CreateCollection((Array)value ?? (Array)Activator.CreateInstance(type, 0), 1, rowId);
@@ -380,6 +385,23 @@ namespace GameDatabase
             return collection;
         }
 
+        private Button CreateColliderButton(ColliderShape[] value, int column, int row)
+        {
+            var button = new Button()
+            {
+                Anchor = AnchorStyles.Bottom | AnchorStyles.Top | AnchorStyles.Right | AnchorStyles.Left,
+                Dock = DockStyle.Fill,
+                Text = ColliderButtonText(value),
+            };
+
+            button.Click += OnColliderButtonClicked;
+
+            tableLayoutPanel.Controls.Add(button, column, row);
+            return button;
+        }
+
+        private static string ColliderButtonText(ColliderShape[] value) => $"Edit ({value?.Length ?? 0} shapes)";
+
         private Control CreateStructEditor(IDataAdapter data, int column, int row)
         {
             var editor = new StructDataEditor
@@ -447,6 +469,28 @@ namespace GameDatabase
                 button.BackColor = colorDialog.Color;
                 _binding[sender].Value = colorDialog.Color;
             }
+        }
+
+        // The sprite and the tolerance come from sibling fields: ModelImage and ColliderTolerance (Ship),
+        // Image (GameObjectPrefab, ColliderSpriteObject).
+        private void OnColliderButtonClicked(object sender, EventArgs eventArgs)
+        {
+            if (_ignoreEvents) return;
+
+            var property = _binding[sender];
+            var siblings = _data.Properties.ToArray();
+            object Sibling(string name) => siblings.FirstOrDefault(item => item.Name == name)?.Value;
+
+            var imageName = (Sibling("ModelImage") ?? Sibling("Image")) as string;
+            var image = string.IsNullOrEmpty(imageName) ? null : _database.GetImage(System.IO.Path.GetFileNameWithoutExtension(imageName)).Image;
+            var tolerance = Sibling("ColliderTolerance") is NumericValue<float> numeric ? numeric.Value : DefaultColliderTolerance;
+
+            using var dialog = new ColliderEditorDialog((ColliderShape[])property.Value, image, tolerance, property.Tooltip);
+            if (dialog.ShowDialog(FindForm()) != DialogResult.OK) return;
+
+            var result = dialog.Result;
+            property.Value = result;
+            ((Button)sender).Text = ColliderButtonText(result);
         }
 
         private void OnLayoutSizeChanged(object sender, EventArgs eventArgs)
@@ -585,6 +629,8 @@ namespace GameDatabase
         {
             ((HandledMouseEventArgs)args).Handled = true;
         }
+
+        private const float DefaultColliderTolerance = 0.02f;
 
         private bool _ignoreEvents;
         private IDataAdapter _data;

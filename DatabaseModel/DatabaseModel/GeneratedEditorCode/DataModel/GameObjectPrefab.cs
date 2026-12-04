@@ -246,6 +246,7 @@ namespace EditorDatabase.DataModel
 		}
 
 		public string Image;
+		[TooltipText("Frontal shield: only the first outline (3 or more points) is used, as its convex hull, with at most 8 hull vertices. Other shapes are ignored")]
 		public ColliderShape[] Collider;
 	}
 
