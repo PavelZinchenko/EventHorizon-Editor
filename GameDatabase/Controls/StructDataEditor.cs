@@ -120,7 +120,9 @@ namespace GameDatabase
                 else
                     control = CreateLabel(value?.ToString() ?? "[empty]", 1, rowId);
 
-				if (!string.IsNullOrEmpty(item.Tooltip))
+				if (control is ComboBox comboBox)
+					UpdateComboBoxToolTip(comboBox, item.Tooltip);
+				else if (!string.IsNullOrEmpty(item.Tooltip))
 					toolTip.SetToolTip(control, item.Tooltip);
 
                 rowId++;
@@ -264,14 +266,6 @@ namespace GameDatabase
             comboBox.SelectedItem = value;
             comboBox.SelectedValueChanged += OnComboBoxValueChanged;
             comboBox.MouseWheel += DisableMouseWheel;
-
-			var memberInfo = value.GetType().GetMember(value.ToString()).FirstOrDefault();
-			if (memberInfo != null)
-			{
-				var attribute = memberInfo.GetCustomAttribute<TooltipText>();
-				if (attribute != null)
-					toolTip.SetToolTip(comboBox, attribute.Text);
-			}
 
 			tableLayoutPanel.Controls.Add(comboBox, column, row);
             return comboBox;
@@ -484,7 +478,28 @@ namespace GameDatabase
         {
 			if (_ignoreEvents) return;
 
-			_binding[sender].Value = ((ComboBox)sender).SelectedItem;
+			var comboBox = (ComboBox)sender;
+			_binding[sender].Value = comboBox.SelectedItem;
+			UpdateComboBoxToolTip(comboBox, _binding[sender].Tooltip);
+		}
+
+		// The field tooltip, then the tooltip of the selected enum value. Rebuilt on every selection, since a plain
+		// struct does not rebuild its layout when a value changes.
+		private void UpdateComboBoxToolTip(ComboBox comboBox, string fieldTooltip)
+		{
+			var valueTooltip = GetEnumValueTooltip(comboBox.SelectedItem);
+			var text = string.IsNullOrEmpty(valueTooltip) ? fieldTooltip
+				: string.IsNullOrEmpty(fieldTooltip) ? valueTooltip
+				: fieldTooltip + Environment.NewLine + Environment.NewLine + valueTooltip;
+
+			toolTip.SetToolTip(comboBox, string.IsNullOrEmpty(text) ? null : text);
+		}
+
+		private static string GetEnumValueTooltip(object value)
+		{
+			if (value is not Enum) return null;
+			var memberInfo = value.GetType().GetMember(value.ToString()).FirstOrDefault();
+			return memberInfo?.GetCustomAttribute<TooltipText>()?.Text;
 		}
 
         private void OnTextBoxValueChanged(object sender, EventArgs args)
