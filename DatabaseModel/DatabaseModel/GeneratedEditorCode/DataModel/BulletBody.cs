@@ -35,7 +35,6 @@ namespace EditorDatabase.DataModel
 			AttachedToParent = serializable.AttachedToParent;
 			Range = new NumericValue<float>(serializable.Range, 0f, 1E+09f);
 			Lifetime = new NumericValue<float>(serializable.Lifetime, 0f, 1E+09f);
-			Weight = new NumericValue<float>(serializable.Weight, 0f, 1E+09f);
 			Recoil = new NumericValue<float>(serializable.Recoil, 0f, 1E+09f);
 			HitPoints = new NumericValue<int>(serializable.HitPoints, 0, 999999999);
 			Color = Helpers.ColorFromString(serializable.Color);
@@ -58,7 +57,6 @@ namespace EditorDatabase.DataModel
 			serializable.AttachedToParent = AttachedToParent;
 			serializable.Range = Range.Value;
 			serializable.Lifetime = Lifetime.Value;
-			serializable.Weight = Weight.Value;
 			serializable.Recoil = Recoil.Value;
 			serializable.HitPoints = HitPoints.Value;
 			serializable.Color = Helpers.ColorToString(Color);
@@ -81,7 +79,6 @@ namespace EditorDatabase.DataModel
 		public bool AttachedToParent;
 		public NumericValue<float> Range = new NumericValue<float>(0, 0f, 1E+09f);
 		public NumericValue<float> Lifetime = new NumericValue<float>(0, 0f, 1E+09f);
-		public NumericValue<float> Weight = new NumericValue<float>(0, 0f, 1E+09f);
 		[TooltipText("Impulse on the parent per shot: Recoil * bullet speed relative to the parent. Not applied when attached to the parent")]
 		public NumericValue<float> Recoil = new NumericValue<float>(0, 0f, 1E+09f);
 		public NumericValue<int> HitPoints = new NumericValue<int>(0, 0, 999999999);

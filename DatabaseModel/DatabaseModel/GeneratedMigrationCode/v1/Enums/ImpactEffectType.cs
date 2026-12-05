@@ -32,5 +32,6 @@ namespace DatabaseMigration.v1.Enums
 		DamageWithFalloff,
 		Roll,
 		PushFromCenterWithFalloff,
+		Impulse,
 	}
 }
