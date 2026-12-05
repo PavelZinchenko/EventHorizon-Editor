@@ -42,6 +42,7 @@ namespace EditorDatabase.DataModel
 				ExtendedLayout = serializable.ExtendedLayout;
 				RandomColor = serializable.RandomColor;
 				Satellites = serializable.Satellites?.Select(id => new Wrapper<SatelliteBuild> { Item = database.GetSatelliteBuildId(id) }).ToArray();
+				Loot = database.GetLootId(serializable.Loot);
 			}
 			catch (DatabaseException e)
 			{
@@ -69,6 +70,7 @@ namespace EditorDatabase.DataModel
 			    serializable.Satellites = null;
 			else
 			    serializable.Satellites = Satellites.Select(wrapper => wrapper.Item.Value).ToArray();
+			serializable.Loot = Loot.Value;
 			OnDataSerialized(ref serializable);
 		}
 
@@ -85,6 +87,7 @@ namespace EditorDatabase.DataModel
 		public bool ExtendedLayout;
 		public bool RandomColor;
 		public Wrapper<SatelliteBuild>[] Satellites;
+		public ItemId<LootModel> Loot = ItemId<LootModel>.Empty;
 
 		public static ShipBuild DefaultValue { get; private set; }
 	}

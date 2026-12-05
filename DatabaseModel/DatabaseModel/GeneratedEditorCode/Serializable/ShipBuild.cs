@@ -30,6 +30,7 @@ namespace EditorDatabase.Serializable
 		public bool ExtendedLayout;
 		public bool RandomColor;
 		public int[] Satellites;
+		public int Loot;
 		public int LeftSatelliteBuild;
 		public int RightSatelliteBuild;
 	}
