@@ -37,5 +37,6 @@ namespace DatabaseMigration.v1.Serializable
 		[DefaultValue("")]
 		public string HitPoints;
 		public int RespawnTime;
+		public ColliderShapeSerializable[] Collider;
 	}
 }

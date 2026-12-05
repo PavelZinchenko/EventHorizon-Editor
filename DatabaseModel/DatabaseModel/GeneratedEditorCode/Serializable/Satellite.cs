@@ -31,5 +31,6 @@ namespace EditorDatabase.Serializable
 		[DefaultValue("")]
 		public string HitPoints;
 		public int RespawnTime;
+		public ColliderShapeSerializable[] Collider;
 	}
 }

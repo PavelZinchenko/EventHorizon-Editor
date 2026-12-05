@@ -38,6 +38,7 @@ namespace EditorDatabase.DataModel
 				Steadiness = new NumericValue<float>(serializable.Steadiness, 0.1f, 10f);
 				HitPoints = serializable.HitPoints;
 				RespawnTime = new NumericValue<int>(serializable.RespawnTime, 0, 2147483647);
+				Collider = serializable.Collider?.Select(item => ColliderShape.Create(item, database)).ToArray();
 			}
 			catch (DatabaseException e)
 			{
@@ -60,6 +61,10 @@ namespace EditorDatabase.DataModel
 			serializable.Steadiness = Steadiness.Value;
 			serializable.HitPoints = HitPoints;
 			serializable.RespawnTime = RespawnTime.Value;
+			if (Collider == null || Collider.Length == 0)
+			    serializable.Collider = null;
+			else
+			    serializable.Collider = Collider.Select(item => item.Serialize()).ToArray();
 			OnDataSerialized(ref serializable);
 		}
 
@@ -74,6 +79,7 @@ namespace EditorDatabase.DataModel
 		public NumericValue<float> Steadiness = new NumericValue<float>(0, 0.1f, 10f);
 		public string HitPoints;
 		public NumericValue<int> RespawnTime = new NumericValue<int>(0, 0, 2147483647);
+		public ColliderShape[] Collider;
 
 		public static Satellite DefaultValue { get; private set; }
 	}
