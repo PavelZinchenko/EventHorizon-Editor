@@ -33,6 +33,7 @@ namespace EditorDatabase.DataModel
 				FireRate = new NumericValue<float>(serializable.FireRate, 0f, 100f);
 				Spread = new NumericValue<float>(serializable.Spread, 0f, 360f);
 				Magazine = new NumericValue<int>(serializable.Magazine, 0, 999999999);
+				MagazineFireRate = new NumericValue<float>(serializable.MagazineFireRate, 0f, 100f);
 				ActivationType = serializable.ActivationType;
 				ShotSound = serializable.ShotSound;
 				ChargeSound = serializable.ChargeSound;
@@ -54,6 +55,7 @@ namespace EditorDatabase.DataModel
 			serializable.FireRate = FireRate.Value;
 			serializable.Spread = Spread.Value;
 			serializable.Magazine = Magazine.Value;
+			serializable.MagazineFireRate = MagazineFireRate.Value;
 			serializable.ActivationType = ActivationType;
 			serializable.ShotSound = ShotSound;
 			serializable.ChargeSound = ChargeSound;
@@ -70,6 +72,8 @@ namespace EditorDatabase.DataModel
 		public NumericValue<float> FireRate = new NumericValue<float>(0, 0f, 100f);
 		public NumericValue<float> Spread = new NumericValue<float>(0, 0f, 360f);
 		public NumericValue<int> Magazine = new NumericValue<int>(0, 0, 999999999);
+		[TooltipText("MashineGun: shots per second inside a magazine. 0: as fast as the barrel allows (25 shots per second)")]
+		public NumericValue<float> MagazineFireRate = new NumericValue<float>(0, 0f, 100f);
 		public ActivationType ActivationType;
 		public string ShotSound;
 		public string ChargeSound;

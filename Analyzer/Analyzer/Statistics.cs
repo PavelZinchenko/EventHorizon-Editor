@@ -37,7 +37,9 @@ namespace Analyzer.Analyzer
                     case WeaponClass.RequiredCharging:
                         break;
                     case WeaponClass.MashineGun:
-                        fireRate = weapon.Magazine.Value / (weapon.Magazine.Value * MinCooldown + 1.0f / weapon.FireRate.Value);
+                        var magazineRate = weapon.MagazineFireRate.Value;
+                        var shotCooldown = magazineRate > 0 ? Math.Max(MinCooldown, 1.0f / magazineRate) : MinCooldown;
+                        fireRate = weapon.Magazine.Value / (weapon.Magazine.Value * shotCooldown + 1.0f / weapon.FireRate.Value);
                         energyRate = fireRate;
                         break;
                     case WeaponClass.MultiShot:

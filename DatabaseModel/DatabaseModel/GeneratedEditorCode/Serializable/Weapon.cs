@@ -20,6 +20,7 @@ namespace EditorDatabase.Serializable
 		public float FireRate;
 		public float Spread;
 		public int Magazine;
+		public float MagazineFireRate;
 		public ActivationType ActivationType;
 		[DefaultValue("")]
 		public string ShotSound;
