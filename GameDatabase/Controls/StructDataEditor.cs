@@ -524,7 +524,10 @@ namespace GameDatabase
 
 			var comboBox = (ComboBox)sender;
 			_binding[sender].Value = comboBox.SelectedItem;
-			UpdateComboBoxToolTip(comboBox, _binding[sender].Tooltip);
+
+			// A new switch value rebuilds the layout, which drops this combo box and sets the tooltips of the new controls.
+			if (_binding.TryGetValue(sender, out var property))
+				UpdateComboBoxToolTip(comboBox, property.Tooltip);
 		}
 
 		// The field tooltip, then the tooltip of the selected enum value. Rebuilt on every selection, since a plain
