@@ -16,6 +16,7 @@ namespace EditorDatabase.Serializable
 	[Serializable]
 	public class FleetSerializable : SerializableItem
 	{
+		public FleetNodeSerializable Root;
 		public FactionFilterSerializable Factions;
 		public int LevelBonus;
 		public bool NoRandomShips;

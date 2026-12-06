@@ -29,10 +29,8 @@ namespace EditorDatabase.DataModel
 			try
 			{
 				Id = new ItemId<Fleet>(serializable.Id, serializable.FileName);
-				Factions.Value = DataModel.RequiredFactions.Create(serializable.Factions, database);
+				Root.Value = DataModel.FleetNode.Create(serializable.Root, database);
 				LevelBonus = new NumericValue<int>(serializable.LevelBonus, -10000, 10000);
-				NoRandomShips = serializable.NoRandomShips;
-				SpecificShips = serializable.SpecificShips?.Select(id => new Wrapper<ShipBuild> { Item = database.GetShipBuildId(id) }).ToArray();
 				CombatRules = database.GetCombatRulesId(serializable.CombatRules);
 			}
 			catch (DatabaseException e)
@@ -44,23 +42,16 @@ namespace EditorDatabase.DataModel
 
 		public void Save(FleetSerializable serializable)
 		{
-			serializable.Factions = Factions.Value?.Serialize();
+			serializable.Root = Root.Value?.Serialize();
 			serializable.LevelBonus = LevelBonus.Value;
-			serializable.NoRandomShips = NoRandomShips;
-			if (SpecificShips == null || SpecificShips.Length == 0)
-			    serializable.SpecificShips = null;
-			else
-			    serializable.SpecificShips = SpecificShips.Select(wrapper => wrapper.Item.Value).ToArray();
 			serializable.CombatRules = CombatRules.Value;
 			OnDataSerialized(ref serializable);
 		}
 
 		public readonly ItemId<Fleet> Id;
 
-		public ObjectWrapper<RequiredFactions> Factions = new(DataModel.RequiredFactions.DefaultValue);
+		public ObjectWrapper<FleetNode> Root = new(DataModel.FleetNode.DefaultValue);
 		public NumericValue<int> LevelBonus = new NumericValue<int>(0, -10000, 10000);
-		public bool NoRandomShips;
-		public Wrapper<ShipBuild>[] SpecificShips;
 		public ItemId<CombatRules> CombatRules = ItemId<CombatRules>.Empty;
 
 		public static Fleet DefaultValue { get; private set; }
